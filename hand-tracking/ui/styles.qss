@@ -1,0 +1,92 @@
+QWidget#root {
+    background: #15191d;
+}
+QWidget {
+    color: #e9eeeb;
+    font-family: "Segoe UI";
+    font-size: 13px;
+}
+QLabel#title {
+    font-size: 31px;
+    font-weight: 700;
+}
+QLabel#muted, QLabel#metricLabel, QLabel#previewMessage {
+    color: #a7b3ad;
+}
+QLabel#previewMessage {
+    font-size: 15px;
+}
+QLabel#section {
+    font-size: 15px;
+    font-weight: 600;
+}
+QFrame#panel {
+    background: #1c2226;
+    border: 1px solid #30393d;
+    border-radius: 11px;
+}
+QFrame#card {
+    background: #232b2e;
+    border: 1px solid #354043;
+    border-radius: 7px;
+}
+QLabel#metricLabel {
+    font-size: 11px;
+}
+QLabel#metric {
+    color: #8beab5;
+    font-size: 27px;
+    font-weight: 600;
+}
+QLabel#cameraValue {
+    font-size: 14px;
+    font-weight: 600;
+}
+QLabel#badge {
+    background: #242c2f;
+    border: 1px solid #3b484c;
+    border-radius: 12px;
+    padding: 7px 12px;
+    color: #c2cdc7;
+}
+QLabel#badge[active="true"] {
+    background: #193529;
+    border-color: #346b50;
+    color: #8beab5;
+}
+QPushButton {
+    background: #242c30;
+    border: 1px solid #3b484c;
+    border-radius: 7px;
+    padding: 8px 13px;
+}
+QPushButton:hover {
+    background: #323d42;
+}
+QPushButton#primary {
+    background: #8beab5;
+    color: #13291e;
+    border-color: #8beab5;
+    font-weight: 600;
+}
+QPushButton#primary:hover {
+    background: #acffd0;
+}
+QPushButton:focus, QCheckBox:focus {
+    border: 1px solid #8beab5;
+}
+QPushButton:disabled, QPushButton#primary:disabled {
+    background: #1e2428;
+    border-color: #313b3f;
+    color: #899591;
+}
+QCheckBox {
+    spacing: 6px;
+}
+QLabel#errorMessage {
+    background: #342725;
+    border: 1px solid #68483d;
+    border-radius: 7px;
+    color: #ffd0be;
+    padding: 8px 12px;
+}
