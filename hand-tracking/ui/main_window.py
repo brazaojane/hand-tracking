@@ -1,5 +1,5 @@
 from PySide6.QtCore import QRect, Qt, QTimer, Slot
-from PySide6.QtGui import QPainter
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
     QCheckBox,
     QFrame,
@@ -43,13 +43,43 @@ class VideoPreview(QWidget):
 
     def paintEvent(self, event):
         painter = QPainter(self)
-        painter.fillRect(self.rect(), Qt.GlobalColor.black)
-        if self._image is not None:
-            size = self._image.size().scaled(self.size(), Qt.AspectRatioMode.KeepAspectRatio)
+        frame = self.rect().adjusted(6, 6, -6, -6)
+        active = self._image is not None
+        painter.fillRect(self.rect(), QColor("#101720"))
+        painter.fillRect(frame, QColor("#070c11" if active else "#101c27"))
+
+        if active:
+            size = self._image.size().scaled(frame.size(), Qt.AspectRatioMode.KeepAspectRatio)
             target = QRect(0, 0, size.width(), size.height())
-            target.moveCenter(self.rect().center())
+            target.moveCenter(frame.center())
             painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
             painter.drawImage(target, self._image)
+        else:
+            painter.setPen(QColor("#1b2a37"))
+            for x in range(frame.left() + 16, frame.right(), 24):
+                painter.drawLine(x, frame.top(), x, frame.bottom())
+            for y in range(frame.top() + 16, frame.bottom(), 24):
+                painter.drawLine(frame.left(), y, frame.right(), y)
+
+        painter.setPen(QColor("#304454"))
+        painter.drawRect(frame)
+        corner = frame.adjusted(2, 2, -2, -2)
+        for x, dx in ((corner.left(), 1), (corner.right(), -1)):
+            for y, dy in ((corner.top(), 1), (corner.bottom(), -1)):
+                for color, width in (("#28546a", 4), ("#8bd9eb" if active else "#5b8fa6", 1)):
+                    painter.setPen(QPen(QColor(color), width))
+                    painter.drawLine(x, y, x + 15 * dx, y)
+                    painter.drawLine(x, y, x, y + 15 * dy)
+
+        if active:
+            live = QRect(frame.left() + 16, frame.top() + 15, 52, 23)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(QColor("#689d89"))
+            painter.setBrush(QColor("#15332b"))
+            painter.drawRoundedRect(live, 5, 5)
+            painter.setPen(QColor("#b5ffdc"))
+            painter.setFont(QFont("Consolas", 9, QFont.Weight.DemiBold))
+            painter.drawText(live, Qt.AlignmentFlag.AlignCenter, "LIVE")
 
 
 class MainWindow(QMainWindow):
@@ -69,7 +99,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(root)
         layout = QVBoxLayout(root)
         layout.setContentsMargins(28, 24, 28, 24)
-        layout.setSpacing(18)
+        layout.setSpacing(20)
 
         header = QHBoxLayout()
         titles = QVBoxLayout()
@@ -106,7 +136,7 @@ class MainWindow(QMainWindow):
         indicators.setFixedWidth(262)
         grid = QGridLayout(indicators)
         grid.setContentsMargins(14, 12, 14, 14)
-        grid.setSpacing(8)
+        grid.setSpacing(10)
         grid.setColumnStretch(0, 1)
         grid.setColumnStretch(1, 1)
         section = QLabel("Indicadores")
@@ -120,13 +150,16 @@ class MainWindow(QMainWindow):
         )):
             card = QFrame()
             card.setObjectName("card")
+            card.setProperty("highlight", key == "total")
             card_layout = QVBoxLayout(card)
-            card_layout.setContentsMargins(8, 6, 8, 6)
+            card_layout.setContentsMargins(9, 8, 9, 8)
             card_layout.setSpacing(1)
             label = QLabel(name)
             label.setObjectName("metricLabel")
             value = QLabel()
             value.setObjectName("cameraValue" if key == "status" else "metric")
+            if key == "fps":
+                value.setProperty("accent", "cyan")
             card_layout.addWidget(label)
             card_layout.addWidget(value)
             self.metrics[key] = value

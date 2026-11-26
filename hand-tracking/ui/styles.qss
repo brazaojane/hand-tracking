@@ -1,91 +1,158 @@
 QWidget#root {
-    background: #15191d;
+    background: #10151c;
 }
 QWidget {
-    color: #e9eeeb;
+    color: #e7eff7;
     font-family: "Segoe UI";
     font-size: 13px;
 }
 QLabel#title {
-    font-size: 31px;
+    font-size: 32px;
     font-weight: 700;
 }
-QLabel#muted, QLabel#metricLabel, QLabel#previewMessage {
-    color: #a7b3ad;
+QLabel#muted, QLabel#metricLabel {
+    color: #a9bbcc;
 }
 QLabel#previewMessage {
+    color: #c5dbe8;
+    background: #16232e;
+    border: 1px solid #334d61;
+    border-radius: 8px;
+    padding: 10px 18px;
     font-size: 15px;
+    font-weight: 600;
 }
 QLabel#section {
-    font-size: 15px;
+    color: #cfe0ef;
+    font-size: 14px;
     font-weight: 600;
 }
 QFrame#panel {
-    background: #1c2226;
-    border: 1px solid #30393d;
+    background: #171f29;
+    border: 1px solid #314254;
     border-radius: 11px;
 }
 QFrame#card {
-    background: #232b2e;
-    border: 1px solid #354043;
-    border-radius: 7px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #233241, stop:1 #1a242f);
+    border: 1px solid #374c5d;
+    border-top-color: #4c687c;
+    border-radius: 8px;
+}
+QFrame#card[highlight="true"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #243b39, stop:1 #1c2b2c);
+    border-color: #3c6058;
+    border-top-color: #679c85;
 }
 QLabel#metricLabel {
     font-size: 11px;
-}
-QLabel#metric {
-    color: #8beab5;
-    font-size: 27px;
     font-weight: 600;
 }
+QLabel#metric {
+    color: #a4f2c6;
+    font-family: "Consolas", "Segoe UI";
+    font-size: 28px;
+    font-weight: 600;
+}
+QLabel#metric[accent="cyan"] {
+    color: #a4e7ff;
+}
 QLabel#cameraValue {
+    color: #d2e0ee;
     font-size: 14px;
     font-weight: 600;
 }
 QLabel#badge {
-    background: #242c2f;
-    border: 1px solid #3b484c;
-    border-radius: 12px;
-    padding: 7px 12px;
-    color: #c2cdc7;
-}
-QLabel#badge[active="true"] {
-    background: #193529;
-    border-color: #346b50;
-    color: #8beab5;
-}
-QPushButton {
-    background: #242c30;
-    border: 1px solid #3b484c;
-    border-radius: 7px;
+    background: #192532;
+    border: 1px solid #40576b;
+    border-radius: 13px;
     padding: 8px 13px;
-}
-QPushButton:hover {
-    background: #323d42;
-}
-QPushButton#primary {
-    background: #8beab5;
-    color: #13291e;
-    border-color: #8beab5;
+    color: #c7daeb;
+    font-size: 12px;
     font-weight: 600;
 }
-QPushButton#primary:hover {
-    background: #acffd0;
+QLabel#badge[active="true"] {
+    background: #19372e;
+    border-color: #63987f;
+    color: #abf8cb;
 }
-QPushButton:focus, QCheckBox:focus {
-    border: 1px solid #8beab5;
+QPushButton {
+    background: #1c2836;
+    border: 1px solid #42596e;
+    border-radius: 7px;
+    padding: 8px 13px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background: #28394d;
+    border-color: #6498be;
+}
+QPushButton:pressed {
+    background: #152539;
+    border-color: #659cff;
+}
+QPushButton#primary {
+    background: #9cebc4;
+    color: #0f2b23;
+    border-color: #b2f6d6;
+}
+QPushButton#primary:hover {
+    background: #b6f6d6;
+}
+QPushButton#primary:pressed {
+    background: #79cfa8;
+    border-color: #82c8ff;
+}
+QPushButton:focus, QPushButton#primary:focus {
+    border-color: #78adff;
 }
 QPushButton:disabled, QPushButton#primary:disabled {
-    background: #1e2428;
-    border-color: #313b3f;
-    color: #899591;
+    background: #18212b;
+    border-color: #2e3e4d;
+    color: #889aae;
 }
 QCheckBox {
-    spacing: 6px;
+    background: #141e28;
+    border: 1px solid #2f4152;
+    border-radius: 7px;
+    padding: 6px 9px;
+    spacing: 8px;
+}
+QCheckBox:hover:!focus {
+    border-color: #6498be;
+}
+QCheckBox:focus {
+    border-color: #78adff;
+}
+QCheckBox::indicator {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #718ea7;
+    border-radius: 4px;
+    background: #131d27;
+}
+QCheckBox::indicator:checked {
+    border-color: #417a69;
+    background: #a0edc7;
+}
+QCheckBox::indicator:hover {
+    border-color: #a4e7ff;
+}
+QCheckBox::indicator:pressed {
+    border-color: #78adff;
+}
+QCheckBox:disabled {
+    color: #889aae;
+    border-color: #2e3e4d;
+}
+QCheckBox::indicator:disabled {
+    border-color: #435363;
+    background: #283847;
 }
 QLabel#errorMessage {
     background: #342725;
-    border: 1px solid #68483d;
+    border: 1px solid #79574b;
     border-radius: 7px;
     color: #ffd0be;
     padding: 8px 12px;
